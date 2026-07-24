@@ -1,750 +1,955 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AprendamosIA – Aprende Inteligencia Artificial en Español</title>
-  <meta name="description" content="AprendamosIA: cursos de inteligencia artificial para niños y adultos en Chile y Latinoamérica. Aprende IA de forma simple, práctica y en español." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AprendamosIA – Aprende IA en tu idioma</title>
+  <meta name="description" content="Cursos prácticos de IA para niños, jóvenes y adultos. En español, sin código, sin barreras.">
+  <style>
+    /* ── Reset & Variables ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --dark-bg: #08090a;
+      --dark-card: #1a1b1d;
+      --dark-border: #2a2b2d;
+      --brand: #00e5a0;
+      --brand-dark: #00c489;
+      --text-light: #e8eaed;
+      --text-muted: #8b8d91;
+      --accent-purple: #a78bfa;
+      --accent-pink: #f472b6;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark-bg);
+      color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.2s; }
+    button { cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    input { font-family: inherit; }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Navbar ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 10, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-border);
+      padding: 16px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon { font-size: 1.6rem; }
+    .logo-text span { color: var(--brand); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      flex: 1;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--brand);
+    }
+
+    .nav-auth {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-ingresa {
+      background: var(--brand);
+      color: var(--dark-bg);
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .btn-ingresa:hover {
+      background: var(--brand-dark);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      min-width: 200px;
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+    }
+
+    .dropdown-menu.open {
+      display: flex;
+    }
+
+    .dropdown-menu a,
+    .dropdown-menu button {
+      padding: 12px 16px;
+      text-align: left;
+      color: var(--text-light);
+      border: none;
+      background: none;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .dropdown-menu a:last-child,
+    .dropdown-menu button:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu button:hover {
+      background: var(--dark-border);
+      color: var(--brand);
+    }
+
+    /* ── Modal de Autenticación ── */
+    .auth-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-modal.open {
+      display: flex;
+    }
+
+    .auth-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 420px;
+      width: 90%;
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .auth-header h2 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--brand), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .auth-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .role-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid var(--dark-border);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .role-btn.active {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: rgba(0, 229, 160, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-light);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--dark-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.1);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--dark-bg);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 20px;
+    }
+
+    .btn-submit:hover {
+      background: var(--brand-dark);
+    }
+
+    .auth-toggle {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .auth-toggle button {
+      color: var(--brand);
+      background: none;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      color: var(--text-light);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero h1 .highlight {
+      color: var(--brand);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--dark-bg);
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-dark);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--dark-border);
+      color: var(--text-light);
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 24px;
+      padding: 40px 0;
+      border-top: 1px solid var(--dark-border);
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Secciones ── */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── Cards Grid ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: all 0.3s;
+    }
+
+    .card:hover {
+      border-color: var(--brand);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 229, 160, 0.1);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid var(--dark-border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Dashboard (post-login) ── */
+    .dashboard {
+      display: none;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .welcome-section {
+      padding: 40px;
+      background: var(--dark-card);
+      border-radius: 12px;
+      margin-bottom: 40px;
+      border: 1px solid var(--dark-border);
+    }
+
+    .welcome-section h2 {
+      margin-bottom: 8px;
+    }
+
+    .welcome-section p {
+      color: var(--text-muted);
+    }
+
+    .user-role-badge {
+      display: inline-block;
+      background: var(--accent-purple);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* ── Utilities ── */
+    .hidden { display: none; }
+    .text-center { text-align: center; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-buttons { flex-direction: column; }
+      .auth-card { padding: 30px; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ── NAV ── -->
+  <!-- ── Navbar ── -->
   <nav>
-    <div class="nav-inner">
-      <a href="#" class="logo">Aprend<span>amos</span>IA</a>
+    <div class="container nav-inner">
+      <div class="logo">
+        <span class="logo-icon">🚀</span>
+        <span>Aprend<span>amos</span>IA</span>
+      </div>
       <div class="nav-links">
-        <a href="#que-es-ia">¿Qué es la IA?</a>
-        <a href="#nosotros">Nosotros</a>
+        <a href="#que-es">¿Qué es la IA?</a>
+        <a href="#prompting">Prompting</a>
         <a href="#cursos">Cursos</a>
-        <a href="#tienda">Tienda</a>
-        <a href="#preguntas">Preguntas</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#conceptos">Conceptos</a>
       </div>
-      <div class="nav-cta">
-        <a href="#tienda" class="btn btn-primary" style="padding:10px 24px;font-size:.9rem;">🛒 Comprar</a>
-      </div>
-      <div class="hamburger" onclick="toggleMenu()">
-        <span></span><span></span><span></span>
-      </div>
-    </div>
-    <!-- Mobile menu -->
-    <div id="mobile-menu" style="display:none; padding:16px 24px 24px; border-top:1px solid #E5E7EB;">
-      <div style="display:flex;flex-direction:column;gap:16px;">
-        <a href="#que-es-ia" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">¿Qué es la IA?</a>
-        <a href="#nosotros" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">Nosotros</a>
-        <a href="#cursos" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">Cursos</a>
-        <a href="#tienda" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">Tienda</a>
-        <a href="#preguntas" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">Preguntas</a>
-        <a href="#contacto" onclick="toggleMenu()" style="font-weight:700;color:var(--text);">Contacto</a>
-        <a href="#tienda" class="btn btn-primary" style="text-align:center;">🛒 Comprar</a>
+      <div class="nav-auth">
+        <button class="btn-ingresa" id="btn-nav-login">Ingresa</button>
+        <div class="user-menu" id="user-menu" style="display: none;">
+          <span class="avatar" id="user-avatar">U</span>
+          <div class="dropdown-menu" id="dropdown-menu">
+            <a href="#" onclick="goToDashboard()">Mi panel</a>
+            <a href="#" onclick="goToCourses()">Mis cursos</a>
+            <button onclick="logout()">Cerrar sesión</button>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
 
-  <!-- ── HERO ── -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="hero-badge">
-            🇨🇱 Hecho para Chile y Latinoamérica
-          </div>
-          <h1>
-            Aprende<br/>
-            <span class="highlight">Inteligencia Artificial</span><br/>
-            en Español
-          </h1>
-          <p>
-            Cursos prácticos de IA para niños, jóvenes y adultos. Sin tecnicismos, sin barreras.
-            Aprende las herramientas del futuro hoy mismo.
-          </p>
-          <div class="hero-buttons">
-            <a href="#cursos" class="btn btn-primary">Ver Cursos</a>
-            <a href="#para-quien" class="btn btn-outline">¿Para quién es?</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <div class="stat-num">100%</div>
-              <div class="stat-label">En Español</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">Niños</div>
-              <div class="stat-label">Desde 8 años</div>
-            </div>
-            <div class="stat">
-              <div class="stat-num">Online</div>
-              <div class="stat-label">Desde cualquier lugar</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-card-wrap">
-            <div class="hero-main-card">
-              <div class="hero-emoji">🤖</div>
-              <div class="hero-card-title">¡Hola! Soy tu tutor de IA</div>
-              <div class="hero-card-sub">Aprende conmigo paso a paso,<br/>a tu ritmo y en tu idioma.</div>
-            </div>
-            <div class="floating-badge b1">🧠 IA Práctica</div>
-            <div class="floating-badge b2">✅ Aprendo solo</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ── Auth Modal ── -->
+  <div class="auth-modal" id="auth-modal">
+    <div class="auth-card">
+      <button class="btn-close" onclick="closeAuthModal()">✕</button>
 
-  <!-- ── QUÉ ES LA IA ── -->
-  <section class="que-es" id="que-es-ia">
-    <div class="container">
-      <div class="que-es-inner">
-
-        <div class="ia-big-card">
-          <h3>La IA es como tener un asistente que nunca duerme y sabe de todo</h3>
-          <p>
-            La Inteligencia Artificial es tecnología que aprende de la información para ayudarte a hacer cosas: redactar textos, crear imágenes, responder preguntas, analizar datos y mucho más — todo en segundos y en tu idioma.
-          </p>
-          <p>
-            ¿Sabes qué? <strong>Ya usas IA todos los días</strong> y quizás no lo sabías:
-          </p>
-          <div class="ia-examples">
-            <div class="ia-ex"><span class="ia-ex-icon">📺</span><span>Netflix te recomienda series</span></div>
-            <div class="ia-ex"><span class="ia-ex-icon">🗺️</span><span>Google Maps calcula tu ruta</span></div>
-            <div class="ia-ex"><span class="ia-ex-icon">🔒</span><span>Tu cara desbloquea el celular</span></div>
-            <div class="ia-ex"><span class="ia-ex-icon">✉️</span><span>Gmail filtra el spam</span></div>
-            <div class="ia-ex"><span class="ia-ex-icon">🎵</span><span>Spotify arma tu playlist</span></div>
-            <div class="ia-ex"><span class="ia-ex-icon">🛒</span><span>Amazon sugiere productos</span></div>
-          </div>
-        </div>
-
-        <div class="que-es-text">
-          <span class="section-tag">¿Qué es la IA?</span>
-          <h2 class="section-title">No es ciencia ficción.<br/>Es una herramienta.</h2>
-          <p class="section-sub">
-            Olvida los robots de las películas. La IA de hoy es práctica, accesible y está diseñada para hacerte la vida más fácil.
-          </p>
-          <div class="ia-pillars">
-            <div class="ia-pillar">
-              <div class="ia-pillar-icon">✍️</div>
-              <div>
-                <h4>Te ayuda a escribir y crear</h4>
-                <p>Redacta correos, genera ideas, escribe textos, crea imágenes — todo con instrucciones en español normal.</p>
-              </div>
-            </div>
-            <div class="ia-pillar">
-              <div class="ia-pillar-icon">⚡</div>
-              <div>
-                <h4>Te ahorra horas de trabajo</h4>
-                <p>Tareas que antes te tomaban horas, ahora las haces en minutos. Más tiempo para lo que realmente importa.</p>
-              </div>
-            </div>
-            <div class="ia-pillar">
-              <div class="ia-pillar-icon">🌱</div>
-              <div>
-                <h4>La aprende cualquier persona</h4>
-                <p>No necesitas saber programar ni tener estudios técnicos. Si sabes escribir en el celular, puedes usar IA.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── PARA QUIÉN ── -->
-  <section class="for-who" id="para-quien">
-    <div class="container">
-      <span class="section-tag">Para Quién</span>
-      <h2 class="section-title">Para todos, sin importar la edad</h2>
-      <p class="section-sub" style="margin:0 auto 0;">
-        Diseñamos cada curso pensando en quién lo va a tomar. Sin importar si tienes 8 o 60 años, hay un camino para ti.
-      </p>
-      <div class="cards-grid">
-        <div class="card">
-          <div class="card-icon">👧🏽</div>
-          <h3>Niños (8–12 años)</h3>
-          <p>Aprenden IA jugando. Actividades visuales, cuentos interactivos y proyectos creativos que despiertan su curiosidad tecnológica.</p>
-          <span class="card-tag pink">Desde los 8 años</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧑🏻‍💻</div>
-          <h3>Jóvenes (13–17 años)</h3>
-          <p>Proyectos reales con IA: chatbots, imágenes generadas, análisis de datos. Aprenden habilidades que los diferenciarán en la universidad y el trabajo.</p>
-          <span class="card-tag">Teens creators</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧑🏽‍🦱</div>
-          <h3>Adultos</h3>
-          <p>Usa la IA para trabajar mejor, más rápido y con más impacto. Desde ChatGPT y Midjourney hasta automatizaciones útiles para tu negocio o carrera.</p>
-          <span class="card-tag green">Profesional</span>
-        </div>
-        <div class="card">
-          <div class="card-icon">🏢</div>
-          <h3>Empresas y Equipos</h3>
-          <p>Capacitamos a tu equipo con talleres personalizados para integrar IA en sus procesos cotidianos. Más eficiencia, menos tareas repetitivas.</p>
-          <span class="card-tag">Corporativo</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── QUIÉNES SOMOS ── -->
-  <section class="nosotros" id="nosotros">
-    <div class="container">
-      <div class="nosotros-inner">
-        <div>
-          <span class="section-tag">Quiénes Somos</span>
-          <h2 class="section-title">Somos educadores,<br/>no ingenieros</h2>
-          <p class="section-sub">
-            AprendamosIA nació en Chile con una misión simple: que cualquier persona de habla hispana pueda aprender a usar la Inteligencia Artificial, sin importar su edad ni sus conocimientos previos.
-          </p>
-          <p style="color:var(--text);margin-bottom:24px;font-size:.97rem;line-height:1.8;">
-            Vimos que casi todo el contenido de IA estaba en inglés, era muy técnico o estaba pensado para programadores. Nosotros queremos cambiar eso. Creemos que la IA es para todos — para el profesor, la dueña de negocio, el estudiante, el adulto mayor y el niño curioso.
-          </p>
-          <ul class="values-list">
-            <li><span class="v-icon">🌎</span> Contenido 100% en español latinoamericano</li>
-            <li><span class="v-icon">❤️</span> Educación accesible, sin tecnicismos innecesarios</li>
-            <li><span class="v-icon">🤝</span> Acompañamiento real, no solo videos</li>
-            <li><span class="v-icon">🔄</span> Contenido actualizado constantemente</li>
-            <li><span class="v-icon">🇨🇱</span> Hecho en Chile, para toda Latinoamérica</li>
-          </ul>
-        </div>
-        <div class="nosotros-visual">
-          <div class="nos-card wide">
-            <div class="icon">🎯</div>
-            <h4>Nuestra Misión</h4>
-            <p>Democratizar el acceso a la Inteligencia Artificial en Latinoamérica, entregando educación práctica, en español y al alcance de todos — niños, adultos y empresas.</p>
-          </div>
-          <div class="nos-card">
-            <div class="icon">🔭</div>
-            <h4>Nuestra Visión</h4>
-            <p>Un mundo donde ningún latinoamericano quede atrás en la revolución de la IA por no tener acceso a educación en su idioma.</p>
-          </div>
-          <div class="nos-card">
-            <div class="icon">💡</div>
-            <h4>Nuestro Enfoque</h4>
-            <p>Aprender haciendo. Cada clase tiene ejercicios reales que puedes aplicar inmediatamente en tu trabajo o vida diaria.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CURSOS ── -->
-  <section class="courses" id="cursos">
-    <div class="container">
-      <span class="section-tag">Cursos</span>
-      <h2 class="section-title">Nuestros programas más populares</h2>
-      <p class="section-sub">Contenido en español, actualizado constantemente con lo último en IA.</p>
-      <div class="courses-grid">
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#FEF3C7,#FDE68A);">🤖</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#D97706;">⭐ Nivel Inicial</div>
-            <h3>IA para Todos</h3>
-            <p>Descubre qué es la Inteligencia Artificial y cómo usarla en tu vida diaria. Sin código, sin complicaciones.</p>
-            <div class="course-meta">
-              <span>📅 4 semanas</span>
-              <span>🎯 8+ años</span>
-            </div>
-          </div>
-        </div>
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#EDE9FE,#C4B5FD);">✍️</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#7C3AED;">⭐⭐ Intermedio</div>
-            <h3>ChatGPT y Prompts Efectivos</h3>
-            <p>Aprende a sacarle el máximo provecho a ChatGPT para el trabajo, estudio, contenido y mucho más.</p>
-            <div class="course-meta">
-              <span>📅 3 semanas</span>
-              <span>🎯 15+ años</span>
-            </div>
-          </div>
-        </div>
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#D1FAE5,#6EE7B7);">🎨</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#059669;">⭐⭐ Intermedio</div>
-            <h3>Imágenes con IA</h3>
-            <p>Crea ilustraciones, logos y arte digital con herramientas como Midjourney, DALL·E y más. ¡Sin saber dibujar!</p>
-            <div class="course-meta">
-              <span>📅 3 semanas</span>
-              <span>🎯 12+ años</span>
-            </div>
-          </div>
-        </div>
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#FFE4E6,#FECDD3);">🚀</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#E11D48;">⭐⭐⭐ Avanzado</div>
-            <h3>IA para tu Negocio</h3>
-            <p>Automatiza tareas, mejora la atención al cliente y toma mejores decisiones con herramientas de IA para pymes.</p>
-            <div class="course-meta">
-              <span>📅 6 semanas</span>
-              <span>🎯 Adultos</span>
-            </div>
-          </div>
-        </div>
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#DBEAFE,#BFDBFE);">🧒</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#2563EB;">⭐ Inicial</div>
-            <h3>IA para Niños</h3>
-            <p>Actividades lúdicas para que los más pequeños entiendan la IA de forma divertida, segura y creativa.</p>
-            <div class="course-meta">
-              <span>📅 4 semanas</span>
-              <span>🎯 8–12 años</span>
-            </div>
-          </div>
-        </div>
-        <div class="course-card">
-          <div class="course-banner" style="background:linear-gradient(135deg,#FEF9C3,#FDE047);">⚡</div>
-          <div class="course-body">
-            <div class="course-level" style="color:#CA8A04;">⭐⭐ Intermedio</div>
-            <h3>Automatizaciones con IA</h3>
-            <p>Conecta apps, crea flujos de trabajo automáticos y ahorra horas de trabajo con n8n, Make y más.</p>
-            <div class="course-meta">
-              <span>📅 5 semanas</span>
-              <span>🎯 18+ años</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:40px;">
-        <a href="#contacto" class="btn btn-primary">Ver todos los cursos</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── TIENDA ── -->
-  <section class="tienda" id="tienda">
-    <div class="container">
-      <span class="section-tag">Tienda</span>
-      <h2 class="section-title">Compra y empieza hoy mismo</h2>
-      <p class="section-sub" style="margin:0 auto;">Pago 100% seguro con Mercado Pago. Acepta tarjetas, débito, transferencia y cuotas.</p>
-
-      <div class="tienda-tabs">
-        <button class="tab-btn active" onclick="filterProducts('all')">Todos</button>
-        <button class="tab-btn" onclick="filterProducts('pdf')">📄 PDFs</button>
-        <button class="tab-btn" onclick="filterProducts('video')">🎬 Videos</button>
-        <button class="tab-btn" onclick="filterProducts('live')">📅 Cursos en Vivo</button>
-        <button class="tab-btn" onclick="filterProducts('mentoria')">👨‍🏫 Mentoría</button>
+      <div class="auth-header">
+        <h2 id="auth-title">Ingresa a tu cuenta</h2>
+        <p id="auth-subtitle">Continúa con AprendamosIA</p>
       </div>
 
-      <div class="products-grid" id="products-grid">
-
-        <!-- PDFs -->
-        <div class="product-card" data-type="pdf">
-          <div class="product-type pdf">📄 PDF</div>
-          <div class="product-emoji">🤖</div>
-          <h3>Guía ChatGPT desde Cero</h3>
-          <p>45 páginas con todo lo que necesitas para empezar con ChatGPT hoy. Incluye ejemplos reales y ejercicios prácticos.</p>
-          <div class="product-includes">
-            <span>✅ 45 páginas</span>
-            <span>✅ Descarga inmediata</span>
-            <span>✅ Ejercicios incluidos</span>
-          </div>
-          <div class="product-price">$4.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <div class="product-card" data-type="pdf">
-          <div class="product-type pdf">📄 PDF</div>
-          <div class="product-emoji">✍️</div>
-          <h3>100 Prompts que Funcionan</h3>
-          <p>Colección de 100 instrucciones listas para usar en ChatGPT, organizadas por área: trabajo, estudio, negocios y creatividad.</p>
-          <div class="product-includes">
-            <span>✅ 100 prompts listos</span>
-            <span>✅ Por categorías</span>
-            <span>✅ Descarga inmediata</span>
-          </div>
-          <div class="product-price">$7.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <div class="product-card" data-type="pdf">
-          <div class="product-type pdf">📄 PDF</div>
-          <div class="product-emoji">🏢</div>
-          <h3>IA para tu Trabajo: Guía Práctica</h3>
-          <p>Aprende a usar herramientas de IA para ser más productivo en tu trabajo diario. Casos reales y paso a paso.</p>
-          <div class="product-includes">
-            <span>✅ 60 páginas</span>
-            <span>✅ Casos reales</span>
-            <span>✅ Descarga inmediata</span>
-          </div>
-          <div class="product-price">$9.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <!-- Videos -->
-        <div class="product-card" data-type="video">
-          <div class="product-type video">🎬 Video Curso</div>
-          <div class="product-emoji">💻</div>
-          <h3>ChatGPT Completo: De Cero a Experto</h3>
-          <p>Más de 3 horas de video con todo sobre ChatGPT. Aprende a escribir prompts, automatizar tareas y sacarle el máximo partido.</p>
-          <div class="product-includes">
-            <span>✅ +3 horas de video</span>
-            <span>✅ Acceso de por vida</span>
-            <span>✅ Ejercicios prácticos</span>
-          </div>
-          <div class="product-price"><span class="old-price">$29.990</span>$19.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <div class="product-card" data-type="video">
-          <div class="product-type video">🎬 Video Curso</div>
-          <div class="product-emoji">🎨</div>
-          <h3>Crea Imágenes con IA: Video Taller</h3>
-          <p>Aprende a generar imágenes profesionales con Midjourney y DALL·E. Ideal para diseñadores, emprendedores y creativos.</p>
-          <div class="product-includes">
-            <span>✅ 2 horas de video</span>
-            <span>✅ Acceso de por vida</span>
-            <span>✅ Plantillas incluidas</span>
-          </div>
-          <div class="product-price">$24.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <!-- Cursos en Vivo -->
-        <div class="product-card" data-type="live">
-          <div class="product-type live">📅 Curso en Vivo</div>
-          <div class="product-emoji">🚀</div>
-          <h3>Taller IA para Principiantes</h3>
-          <p>2 días de taller online en vivo por Zoom. Aprende lo esencial de la IA con ejercicios en tiempo real y Q&A en directo.</p>
-          <div class="product-includes">
-            <span>✅ 2 días / 8 horas</span>
-            <span>✅ Certificado</span>
-            <span>✅ Grabación incluida</span>
-          </div>
-          <div class="product-price">$39.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <div class="product-card" data-type="live">
-          <div class="product-type live">📅 Curso en Vivo</div>
-          <div class="product-emoji">💼</div>
-          <h3>Bootcamp IA para Negocios</h3>
-          <p>Programa intensivo de 4 semanas para profesionales y emprendedores que quieren integrar IA en su empresa o proyecto.</p>
-          <div class="product-includes">
-            <span>✅ 4 semanas</span>
-            <span>✅ Certificado oficial</span>
-            <span>✅ Soporte directo</span>
-            <span>✅ Grabaciones</span>
-          </div>
-          <div class="product-price">$59.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <!-- Mentoría -->
-        <div class="product-card" data-type="mentoria">
-          <div class="product-type mentoria">👨‍🏫 Mentoría 1:1</div>
-          <div class="product-emoji">🧠</div>
-          <h3>Sesión de Mentoría (60 min)</h3>
-          <p>Sesión privada de 60 minutos por Zoom. Resuelve tus dudas, recibe orientación personalizada y avanza más rápido.</p>
-          <div class="product-includes">
-            <span>✅ 60 minutos</span>
-            <span>✅ 100% personalizada</span>
-            <span>✅ Por Zoom</span>
-          </div>
-          <div class="product-price">$49.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
-        <div class="product-card" data-type="mentoria">
-          <div class="product-type mentoria">👨‍🏫 Mentoría 1:1</div>
-          <div class="product-emoji">⭐</div>
-          <h3>Pack 4 Sesiones de Mentoría</h3>
-          <p>El plan ideal para quienes necesitan acompañamiento continuo. 4 sesiones de 60 minutos para alcanzar tus metas con IA.</p>
-          <div class="product-includes">
-            <span>✅ 4 × 60 minutos</span>
-            <span>✅ Ahorra $49.990</span>
-            <span>✅ Seguimiento entre sesiones</span>
-          </div>
-          <div class="product-price"><span class="old-price">$199.960</span>$149.990 <span>CLP</span></div>
-          <a href="https://link.mercadopago.cl/aprendamosia" target="_blank" class="btn-mp">Pagar con Mercado Pago</a>
-        </div>
-
+      <!-- Role Selector -->
+      <div class="role-selector">
+        <button class="role-btn active" data-role="alumno" onclick="selectRole('alumno')">Alumno</button>
+        <button class="role-btn" data-role="profesor" onclick="selectRole('profesor')">Profesor</button>
       </div>
 
-      <!-- Sello de confianza Mercado Pago -->
-      <div class="mp-trust">
-        <span class="mp-trust-text">💳 Pago 100% seguro con Mercado Pago</span>
-        <div class="mp-badges">
-          <span class="mp-badge">Visa</span>
-          <span class="mp-badge">Mastercard</span>
-          <span class="mp-badge">Débito</span>
-          <span class="mp-badge">Transferencia</span>
-          <span class="mp-badge">Cuotas sin interés</span>
+      <!-- Login Form -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" required placeholder="tu@correo.com">
         </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── FAQ / MITOS ── -->
-  <section class="faq" id="preguntas">
-    <div class="container">
-      <div class="faq-intro">
-        <span class="section-tag">Preguntas Frecuentes</span>
-        <h2 class="section-title">¿Tienes dudas? Es normal.</h2>
-        <p class="section-sub" style="margin:0 auto;">Respondemos las preguntas que más nos hacen antes de empezar.</p>
-      </div>
-      <div class="faq-list">
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Soy muy viejo/a para aprender a usar la IA?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">¡Para nada!</span>
-            Tenemos estudiantes desde los 50, 60 y hasta 70 años que están aprendiendo y usando IA en su día a día. La IA no requiere escribir código ni tener conocimientos técnicos — si sabes usar WhatsApp, estás listo para empezar. De hecho, los adultos suelen avanzar muy rápido porque saben exactamente qué problema quieren resolver.
-          </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required placeholder="Tu contraseña">
         </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Soy muy joven para esto? ¿Desde qué edad se puede?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">¡Desde los 8 años!</span>
-            Tenemos cursos especialmente diseñados para niños desde 8 años, con actividades lúdicas, visuales y divertidas. De hecho, mientras más joven se empiece, mejor. Los niños de hoy vivirán en un mundo donde la IA será tan común como internet — <strong>darles estas herramientas es prepararlos para el futuro.</strong>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Necesito saber programar o tener estudios técnicos?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">No, para nada.</span>
-            El 95% de las herramientas de IA más útiles se usan escribiendo en lenguaje normal, como si le hablaras a una persona. No hay código, no hay matemáticas complejas. Nuestros cursos están pensados para personas sin ningún conocimiento técnico previo.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Para qué me sirve si no trabajo en tecnología?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">¡Para muchísimo!</span>
-            La IA no es solo para ingenieros. Es útil para <strong>profesores</strong> que quieren preparar clases más rápido, <strong>dueños de negocios</strong> que necesitan crear publicidad o responder clientes, <strong>estudiantes</strong> que quieren estudiar mejor, <strong>mamás y papás</strong> que quieren ayudar a sus hijos. La IA es una herramienta de productividad para cualquier persona, en cualquier área.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿La IA va a reemplazar mi trabajo?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">La IA no te reemplaza — te mejora.</span>
-            Lo que sí está pasando es que las personas que <strong>saben usar IA</strong> están reemplazando a quienes no la usan. Aprender IA no es opcional hoy en día — es una ventaja competitiva enorme. Quienes la dominen trabajarán mejor, más rápido y ganarán más.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Es muy difícil de aprender?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">Es más fácil de lo que crees.</span>
-            Nuestros estudiantes suelen sorprenderse de lo rápido que avanzan. En la primera sesión ya están usando herramientas de IA reales. Diseñamos cada curso para que des pequeños pasos que se vayan acumulando — sin frustraciones, sin jerga técnica, con ejemplos cotidianos.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Quizás esto no es para mí?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">Eso mismo pensaron todos nuestros estudiantes al principio.</span>
-            Si tienes un celular, usas internet o trabajas con alguna herramienta digital, la IA puede ayudarte. No importa si eres ama de casa, vendedor, artista, abogado, estudiante o jubilado. <strong>Si tienes curiosidad, eso es suficiente para empezar.</strong> Y si aún tienes dudas, escríbenos — te orientamos sin ningún compromiso.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            ¿Cuánto tiempo necesito dedicarle?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <span class="highlight-answer">Con 1 hora a la semana es suficiente para empezar.</span>
-            Nuestros materiales (PDFs, videos y cursos) están diseñados para aprender a tu ritmo, sin horarios fijos. No necesitas conectarte en un horario determinado. Tú decides cuándo y cuánto estudiar.
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── POR QUÉ ── -->
-  <section class="why" id="por-que">
-    <div class="container">
-      <div class="why-inner">
-        <div>
-          <span class="section-tag">¿Por Qué AprendamosIA?</span>
-          <h2 class="section-title">Aprender IA nunca fue tan simple</h2>
-          <p class="section-sub">No somos una plataforma gringa en inglés. Somos latinoamericanos, hablamos tu idioma y entendemos tu contexto.</p>
-          <ul class="feature-list">
-            <li>
-              <span class="check">✓</span>
-              <span><strong>100% en español</strong> — contenido pensado para Chile y Latinoamérica, con ejemplos relevantes para tu realidad.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span><strong>Aprende a tu ritmo</strong> — clases grabadas disponibles 24/7 para que estudies cuando más te acomode.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span><strong>Sin requisitos previos</strong> — no necesitas saber programar ni tener conocimientos técnicos para empezar.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span><strong>Certificado digital</strong> — recibe un certificado de finalización para agregar a tu CV o LinkedIn.</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span><strong>Soporte en español</strong> — nuestro equipo te acompaña en cada paso del proceso.</span>
-            </li>
-          </ul>
-        </div>
-        <div class="why-visual">
-          <div class="why-box">
-            <div class="icon">🌎</div>
-            <h4>100% en Español</h4>
-            <p>Contenido hecho para Latinoamérica</p>
-          </div>
-          <div class="why-box">
-            <div class="icon">🕐</div>
-            <h4>A Tu Ritmo</h4>
-            <p>Aprende cuando quieras</p>
-          </div>
-          <div class="why-box featured">
-            <div class="icon">🏆</div>
-            <h4>Certificado Oficial</h4>
-            <p>Reconocido y descargable para tu CV</p>
-          </div>
-          <div class="why-box">
-            <div class="icon">👨‍🏫</div>
-            <h4>Mentores</h4>
-            <p>Soporte y seguimiento real</p>
-          </div>
-          <div class="why-box">
-            <div class="icon">💻</div>
-            <h4>Online</h4>
-            <p>Desde Chile, Argentina, México…</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── TESTIMONIOS ── -->
-  <section class="testimonials">
-    <div class="container">
-      <span class="section-tag">Testimonios</span>
-      <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
-      <div class="testi-grid">
-        <div class="testi-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p class="testi-text">"Llevaba tiempo queriendo entender la IA pero todo estaba en inglés. AprendamosIA me explicó todo de forma simple y en mi idioma. ¡Ya uso ChatGPT todos los días en mi trabajo!"</p>
-          <div class="testi-author">
-            <div class="avatar" style="background:#6C63FF;">C</div>
-            <div>
-              <div class="author-name">Catalina R.</div>
-              <div class="author-role">Profesora, Santiago de Chile</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p class="testi-text">"Mi hijo de 10 años terminó el curso de IA para Niños y ahora me explica cosas a mí. La metodología es increíble, todo con juegos y proyectos divertidos."</p>
-          <div class="testi-author">
-            <div class="avatar" style="background:#FF6584;">M</div>
-            <div>
-              <div class="author-name">Marco A.</div>
-              <div class="author-role">Padre de familia, Medellín</div>
-            </div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p class="testi-text">"Capacitamos a nuestro equipo de 15 personas en 4 semanas. El resultado fue inmediato: ahorramos tiempo en tareas repetitivas y el equipo está más motivado."</p>
-          <div class="testi-author">
-            <div class="avatar" style="background:#43C6AC;">V</div>
-            <div>
-              <div class="author-name">Valentina M.</div>
-              <div class="author-role">Gerente de RR.HH., Buenos Aires</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── CTA / CONTACTO ── -->
-  <section class="cta-section" id="contacto">
-    <div class="container">
-      <h2>¿Listo para aprender IA?</h2>
-      <p>Déjanos tu correo y te contamos cómo empezar. Sin compromiso.</p>
-      <form class="cta-form" onsubmit="submitForm(event)">
-        <input type="email" id="email-input" placeholder="tu@correo.com" required />
-        <button type="submit" class="btn btn-primary">¡Me Interesa!</button>
+        <button type="submit" class="btn-submit">Ingresar</button>
       </form>
-      <p id="form-msg" style="margin-top:16px;font-size:.9rem;opacity:0;transition:opacity .3s;"></p>
-    </div>
-  </section>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <div class="logo">Aprend<span>amos</span>IA</div>
-          <p>Aprendemos juntos el idioma del futuro. Cursos de IA en español para Chile y toda Latinoamérica.</p>
-          <div class="social-links">
-            <a href="#" title="Instagram">📸</a>
-            <a href="#" title="YouTube">▶️</a>
-            <a href="#" title="LinkedIn">💼</a>
-            <a href="#" title="WhatsApp">💬</a>
+      <!-- Register Form (hidden) -->
+      <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Nombre completo</label>
+          <input type="text" id="reg-name" required placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Correo electrónico</label>
+          <input type="email" id="reg-email" required placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" required placeholder="Al menos 8 caracteres">
+        </div>
+        <button type="submit" class="btn-submit">Crear cuenta</button>
+      </form>
+
+      <div class="auth-toggle">
+        <span id="toggle-text">¿No tienes cuenta?</span>
+        <button id="toggle-form-btn" type="button" onclick="toggleAuthForm()">Regístrate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Content (hidden when logged in) ── -->
+  <div id="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Aprende <span class="highlight">Inteligencia Artificial</span> en tu idioma.</h1>
+        <p class="hero-subtitle">Cursos prácticos de IA para niños, jóvenes y adultos. Sin tecnicismos, sin código, sin barreras. Las herramientas del futuro, hoy mismo.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="document.querySelector('#cursos').scrollIntoView()">Ver los cursos</button>
+          <button class="btn-secondary" onclick="document.querySelector('#prompting').scrollIntoView()">Aprende a hacer prompts</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">en español</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">8–70</div>
+            <div class="stat-label">años, todos aprenden</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">a tu ritmo, online</div>
           </div>
         </div>
-        <div class="footer-col">
-          <h4>Cursos</h4>
-          <ul>
-            <li><a href="#">IA para Todos</a></li>
-            <li><a href="#">ChatGPT Avanzado</a></li>
-            <li><a href="#">Imágenes con IA</a></li>
-            <li><a href="#">IA para Niños</a></li>
-            <li><a href="#">IA para Empresas</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contacto</h4>
-          <ul>
-            <li><a href="mailto:hola@aprendamosia.cl">hola@aprendamosia.cl</a></li>
-            <li><a href="#">aprendamosia.cl</a></li>
-            <li><a href="#">Santiago, Chile</a></li>
-            <li><a href="#contacto">Escríbenos</a></li>
-          </ul>
-        </div>
       </div>
-      <div class="footer-bottom">
-        © 2026 AprendamosIA · Todos los derechos reservados · Santiago, Chile 🇨🇱
-      </div>
-    </div>
-  </footer>
+    </section>
 
-  <script src="js/main.js"></script>
+    <!-- Qué es la IA -->
+    <section id="que-es">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">La IA no es ciencia ficción. Ya está en tu bolsillo.</h2>
+          <p class="section-subtitle">Probablemente usaste inteligencia artificial esta mañana sin darte cuenta.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">🎬</div>
+            <h3>Netflix</h3>
+            <p>Te recomienda series basándose en lo que ves.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🗺️</div>
+            <h3>Google Maps</h3>
+            <p>Calcula tu ruta más rápida considerando el tráfico.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📸</div>
+            <h3>Tu celular</h3>
+            <p>Tu cara desbloquea el dispositivo con Face ID.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>ChatGPT</h3>
+            <p>Un asistente que entiende y responde en tu idioma.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompting -->
+    <section id="prompting">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Aprende a hacer prompts efectivos</h2>
+          <p class="section-subtitle">La clave para obtener resultados increíbles de la IA es saber qué preguntar.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">✍️</div>
+            <h3>Escritura</h3>
+            <p>Genera contenido, correos y textos creativos en segundos.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Imágenes</h3>
+            <p>Crea arte digital y visualizaciones con IA sin saber dibujar.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Análisis</h3>
+            <p>Procesa datos y extrae insights en minutos.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💡</div>
+            <h3>Ideación</h3>
+            <p>Genera ideas innovadoras para tus proyectos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cursos -->
+    <section id="cursos">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Nuestros programas más populares</h2>
+          <p class="section-subtitle">Contenido en español, actualizado constantemente con lo último en IA.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">🤖</div>
+            <h3>IA para Todos</h3>
+            <p>Descubre qué es la IA y cómo usarla en tu vida diaria. Sin código, sin complicaciones.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>ChatGPT & Prompting</h3>
+            <p>Aprende a sacarle el máximo provecho a ChatGPT para trabajo, estudio y creatividad.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Imágenes con IA</h3>
+            <p>Crea arte digital con Midjourney, DALL·E y más. ¡Sin saber dibujar!</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>IA para tu Negocio</h3>
+            <p>Automatiza tareas y mejora tu eficiencia con IA empresarial.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 AprendamosIA · Santiago, Chile 🇨🇱 · Todos los derechos reservados</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ── Dashboard (shown when logged in) ── -->
+  <div id="dashboard" class="dashboard">
+    <section class="hero">
+      <div class="container">
+        <div class="welcome-section">
+          <h2>Bienvenido, <span id="user-name">Alumno</span> 👋</h2>
+          <p>Tu panel de control en AprendamosIA</p>
+          <div class="user-role-badge" id="role-badge">Alumno</div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Tu aprendizaje continúa aquí</h2>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Mis Cursos</h3>
+            <p>Accede a todos tus cursos activos y continúa aprendiendo.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Mi Progreso</h3>
+            <p>Revisa tu avance en cada curso y certificaciones obtenidas.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⭐</div>
+            <h3>Certificados</h3>
+            <p>Descarga y comparte tus certificados digitales.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>Comunidad</h3>
+            <p>Conecta con otros estudiantes y comparte experiencias.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <button class="btn-secondary" onclick="logout()">← Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── Scripts ── -->
+  <script>
+    // ── Auth System ──
+    const AUTH_STORAGE_KEY = 'aprendamosia_auth';
+    const USERS_STORAGE_KEY = 'aprendamosia_users';
+
+    // Mock database of users (in real app, this would be on the backend)
+    let users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+
+    let currentRole = 'alumno';
+
+    // Initialize
+    function init() {
+      const session = getSession();
+      if (session) {
+        showDashboard(session);
+      } else {
+        showMainContent();
+      }
+    }
+
+    // Get current session
+    function getSession() {
+      const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+      return stored ? JSON.parse(stored) : null;
+    }
+
+    // Save session
+    function saveSession(user) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+    }
+
+    // Role selection
+    function selectRole(role) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`[data-role="${role}"]`).classList.add('active');
+    }
+
+    // Toggle between login and register
+    function toggleAuthForm() {
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const toggleBtn = document.getElementById('toggle-form-btn');
+      const toggleText = document.getElementById('toggle-text');
+      const title = document.getElementById('auth-title');
+
+      loginForm.classList.toggle('hidden');
+      registerForm.classList.toggle('hidden');
+
+      if (loginForm.classList.contains('hidden')) {
+        title.textContent = 'Crear cuenta';
+        toggleText.textContent = '¿Ya tienes cuenta?';
+        toggleBtn.textContent = 'Inicia sesión';
+      } else {
+        title.textContent = 'Ingresa a tu cuenta';
+        toggleText.textContent = '¿No tienes cuenta?';
+        toggleBtn.textContent = 'Regístrate';
+      }
+    }
+
+    // Handle login
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      const user = users.find(u => u.email === email && u.password === password && u.role === currentRole);
+
+      if (user) {
+        saveSession(user);
+        showDashboard(user);
+        closeAuthModal();
+      } else {
+        alert('Email o contraseña incorrecta. Intenta de nuevo.');
+      }
+    }
+
+    // Handle registration
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (users.some(u => u.email === email && u.role === currentRole)) {
+        alert('Este email ya está registrado.');
+        return;
+      }
+
+      const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        password,
+        role: currentRole,
+        joinDate: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+      saveSession(newUser);
+      showDashboard(newUser);
+      closeAuthModal();
+    }
+
+    // Show dashboard
+    function showDashboard(user) {
+      document.getElementById('main-content').style.display = 'none';
+      document.getElementById('dashboard').classList.add('active');
+      document.getElementById('user-name').textContent = user.name;
+      document.getElementById('role-badge').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+
+      // Show user menu
+      document.getElementById('btn-nav-login').style.display = 'none';
+      document.getElementById('user-menu').style.display = 'flex';
+      document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+    }
+
+    // Show main content
+    function showMainContent() {
+      document.getElementById('main-content').style.display = 'block';
+      document.getElementById('dashboard').classList.remove('active');
+      document.getElementById('btn-nav-login').style.display = 'block';
+      document.getElementById('user-menu').style.display = 'none';
+    }
+
+    // Open/Close auth modal
+    function openAuthModal() {
+      document.getElementById('auth-modal').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.remove('open');
+      document.getElementById('login-form').classList.remove('hidden');
+      document.getElementById('register-form').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('register-form').reset();
+      selectRole('alumno');
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      showMainContent();
+      closeAuthModal();
+    }
+
+    // Navigation
+    function goToDashboard() {
+      document.querySelector('body').scrollTop = 0;
+    }
+
+    function goToCourses() {
+      alert('Sección de cursos en desarrollo.');
+    }
+
+    // Event listeners
+    document.getElementById('btn-nav-login').addEventListener('click', openAuthModal);
+    document.getElementById('user-avatar').addEventListener('click', () => {
+      document.getElementById('dropdown-menu').classList.toggle('open');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.user-menu')) {
+        document.getElementById('dropdown-menu').classList.remove('open');
+      }
+    });
+
+    // Close modal when clicking outside
+    document.getElementById('auth-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'auth-modal') {
+        closeAuthModal();
+      }
+    });
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
 
 </body>
 </html>
