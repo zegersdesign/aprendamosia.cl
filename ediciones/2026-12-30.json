@@ -1,0 +1,629 @@
+{
+ "fecha": "2026-12-30",
+ "actualizado": "2026-12-30T16:56:09-03:00",
+ "noticias": [
+  {
+   "lugar": "principal",
+   "seccion": "seguridad",
+   "titulo": "Roban código de dos modelos Gemini a Google",
+   "resumen": "Un atacante usó una falla ligada a la credencial de un empleado, entró a un entorno de pruebas el 24 y 25 de diciembre y copió código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google dice que no hay señales de acceso a datos de usuarios, pero no aclara si se llevaron los pesos de los modelos. Según el Financial Times, el FBI investiga el caso.",
+   "fuentes": [
+    {
+     "nombre": "The New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html"
+    },
+    {
+     "nombre": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+    },
+    {
+     "nombre": "The Irish Times",
+     "url": "https://www.irishtimes.com/business/2026/12/30/us-authorities-investigate-theft-of-googles-state-of-the-art-ai-model/"
+    },
+    {
+     "nombre": "The Decoder",
+     "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/"
+    },
+    {
+     "nombre": "Yahoo Tech",
+     "url": "https://tech.yahoo.com/ai/gemini/articles/fbi-investigates-hack-stole-code-203457973.html"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "empresas",
+   "titulo": "SpaceX habría usado Claude en secreto para entrenar a Grok durante más de un año",
+   "resumen": "Lo publicó The New York Times, citando a más de una docena de empleados y exempleados. Tras los reclamos de Anthropic en noviembre se cortó el acceso y se cerraron los proyectos. SpaceX no respondió a las acusaciones. (Este diario se prepara con Claude, un producto de Anthropic.)",
+   "fuentes": [
+    {
+     "nombre": "Reuters, vía Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/spacex-covertly-used-anthropic-ai-165400431.html"
+    },
+    {
+     "nombre": "The Decoder",
+     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "chips",
+   "titulo": "Trump no firmará la ley de exportación de chips de IA, pero la dejará entrar en vigor",
+   "resumen": "La norma endurece los controles y prohíbe vender a China los chips Blackwell de Nvidia desde el 1 de enero. China prometió contramedidas. Trump había dicho tres días antes que la firmaría.",
+   "fuentes": [
+    {
+     "nombre": "NBC News",
+     "url": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142"
+    },
+    {
+     "nombre": "BBC",
+     "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "modelos",
+   "titulo": "Anthropic retira un módulo oculto de Claude Desktop",
+   "resumen": "\"Umber Finch\" recogía datos de los equipos sin avisar, como prueba antifraude, en menos del 10% de las cuentas personales. También había código similar en iOS y Android. La empresa pidió disculpas y dice que borra los datos, salvo los que la ley obligue a guardar. (Este diario se prepara con Claude, un producto de Anthropic.)",
+   "fuentes": [
+    {
+     "nombre": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+    },
+    {
+     "nombre": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+    },
+    {
+     "nombre": "Objective-See",
+     "url": "https://objective-see.org/blog/blog_0x8B.html"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "gobiernos",
+   "titulo": "El Congreso de EE.UU. cita a Musk, Altman, Zuckerberg y Amodei",
+   "resumen": "Cinco ejecutivos de IA declararán el 9 de febrero de 2027 ante el comité de Energía y Comercio de la Cámara, que presidirá el demócrata Frank Pallone.",
+   "fuentes": [
+    {
+     "nombre": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "gobiernos",
+   "titulo": "China tramita su primera ley general de IA",
+   "resumen": "El proyecto, de 81 artículos, entró a primera lectura el 28 de diciembre en el Comité Permanente de la Asamblea Popular Nacional.",
+   "fuentes": [
+    {
+     "nombre": "IFM Noticias",
+     "url": "https://ifmnoticias.com/mundo/china-da-el-primer-paso-para-tener-su-propia-ley-de-inteligencia-artificial-el-p/"
+    }
+   ]
+  },
+  {
+   "lugar": "portada",
+   "seccion": "chips",
+   "titulo": "Google espera igualar a Nvidia en cantidad de chips de IA en 2027",
+   "resumen": "Lo informó Reuters con dos fuentes anónimas. UBS proyecta 9 millones para Google y 8,8 millones para Nvidia; JPMorgan todavía ve a Nvidia adelante. Es cantidad, no potencia: cada chip de Nvidia rinde más en el papel.",
+   "fuentes": [
+    {
+     "nombre": "The Next Web, citando a Reuters",
+     "url": "https://thenextweb.com/news/google-ai-chips-tpu-match-nvidia-volume-2027"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Una red de 28 hospitales de EE.UU. sigue recuperándose de un ataque con IA",
+   "resumen": "Orlando Health apagó sistemas el 20 de diciembre por un ataque con la herramienta ARTEX. Cinco hospitales completaron el primer paso para recuperar las fichas electrónicas.",
+   "fuentes": [
+    {
+     "nombre": "Becker's Hospital Review",
+     "url": "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/orlando-health-completes-1st-step-in-epic-restoration-at-5-hospitals"
+    },
+    {
+     "nombre": "Healthcare Finance News",
+     "url": "https://www.healthcarefinancenews.com/news/orlando-health-restoring-systems-after-artex-cyberattack"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Detienen en España a un joven de 21 años por el ciberataque a la DGT",
+   "resumen": "El ataque a la autoridad de tráfico frenó las matriculaciones de autos nuevos, que ya se retoman en parte. La Guardia Civil ve indicios de que usó una herramienta de IA para automatizarlo. No se sabe qué datos se llevaron ni si actuó solo.",
+   "fuentes": [
+    {
+     "nombre": "Xataka",
+     "url": "https://www.xataka.com/seguridad/dgt-lleva-semana-jaque-presunto-responsable-joven-21-anos-herramienta-ia"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Apple pide actualizar iPhone y iPad a la versión 27.3.1 por una falla ya explotada",
+   "resumen": "La falla se usó en ataques contra personas específicas. La reportaron una investigadora de OpenAI y otro de Citizen Lab.",
+   "fuentes": [
+    {
+     "nombre": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    },
+    {
+     "nombre": "AI Weekly",
+     "url": "https://aiweekly.co/alerts/apple-patches-exploited-ios-mobilebackup-zero-day-in-2731"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Mistral AI avisa de una intrusión en Vibe",
+   "resumen": "Un tercero accedió a un número limitado de entornos creados el 3 y 4 de noviembre. La empresa empezó a avisar a los clientes el 24 de diciembre y les pide cambiar sus credenciales.",
+   "fuentes": [
+    {
+     "nombre": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Explotan una falla de gravedad máxima en UI-TARS, el agente de ByteDance",
+   "resumen": "Es la CVE-2026-81735, con puntaje 10 de 10. Tres paquetes de npm siguen sin parche.",
+   "fuentes": [
+    {
+     "nombre": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    }
+   ]
+  },
+  {
+   "seccion": "seguridad",
+   "titulo": "Dos grupos atacan servidores LiteLLM y roban claves de IA",
+   "resumen": "LiteLLM conecta aplicaciones con varios modelos. Si lo usas, actualiza a las versiones del 18 de diciembre y no lo dejes expuesto a internet.",
+   "fuentes": [
+    {
+     "nombre": "TechJuice",
+     "url": "https://www.techjuice.pk/litellm-attack-react2shell-ai-keys/"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "OpenAI evalúa vender sus propios chips de IA",
+   "resumen": "Sería una nueva fuente de ingresos y aún no hay decisión final. La empresa gastó US$ 13.500 millones de caja en el tercer trimestre y podría salir a bolsa en 2027.",
+   "fuentes": [
+    {
+     "nombre": "EconoTimes",
+     "url": "https://econotimes.com/OpenAI-Considers-Chip-Sales-as-It-Pursues-New-Sources-of-Revenue-1790630"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "Samsung va camino a su peor trimestre en bolsa desde 2000",
+   "resumen": "Sus acciones caen 34% en el trimestre por las dudas sobre la IA y los precios de las memorias. SK Hynix apunta a su mayor baja trimestral desde 2008.",
+   "fuentes": [
+    {
+     "nombre": "Bloomberg, vía Free Malaysia Today",
+     "url": "https://www.freemalaysiatoday.com/category/business/2026/12/30/samsung-shares-poised-for-worst-quarter-in-26-years-on-ai-doubts"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "Bolsas asiáticas mixtas: la IA golpea a los fabricantes de chips",
+   "resumen": "Este miércoles el KOSPI coreano caía 1,5%, Samsung 3% y SK Hynix 4%. Preocupan el robo de código a Google y los cerca de US$ 16.000 millones en deuda que Oracle habría gestionado para comprar chips de OpenAI.",
+   "fuentes": [
+    {
+     "nombre": "Investing.com, vía Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-mixed-ai-concerns-040624658.html"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "El préstamo de Oracle para comprar chips Jalapeño de OpenAI",
+   "resumen": "Sería de hasta US$ 16.000 millones, y Broadcom habría aceptado respaldar la mayor parte.",
+   "fuentes": [
+    {
+     "nombre": "The Information",
+     "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips"
+    },
+    {
+     "nombre": "AI Affairs",
+     "url": "https://www.aiaffairs.com/markets/oracle-openai-jalapeno-chips-16-billion-loan/"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "La IA aparece como motivo en 142.393 despidos anunciados en EE.UU. en 2026",
+   "resumen": "Son datos hasta noviembre, 160% más que un año antes y cerca del 21% del total. Es la razón que declaran las empresas, no una causa comprobada.",
+   "fuentes": [
+    {
+     "nombre": "Unusual Whales, citando a Challenger",
+     "url": "https://unusualwhales.com/news/ai-cited-job-cuts-challenger-report-2026-12-24"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "La deuda ligada a la IA podría acercarse a US$ 1 billón en 2027",
+   "resumen": "Es un \"trillion\" en inglés, según una estimación de Goldman Sachs. En 2026 superó los US$ 687.000 millones.",
+   "cuando": "30 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "Time News",
+     "url": "https://time.news/goldman-sachs-projects-debt-issuance-near-1-trillion-2027/"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "Amazon negocia abrir su tienda a los agentes de Meta y OpenAI",
+   "resumen": "Según el Financial Times, las conversaciones avanzan lento por el uso de datos y el cobro que pide Amazon. No hay acuerdo anunciado.",
+   "fuentes": [
+    {
+     "nombre": "The Next Web",
+     "url": "https://thenextweb.com/news/amazon-ai-agents-talks-meta-openai-shopping-ft"
+    }
+   ]
+  },
+  {
+   "seccion": "empresas",
+   "titulo": "Récord de compras de startups de más de US$ 1.000 millones",
+   "resumen": "Fueron 73 en 2026, frente a 35 en 2024. La mayor es la de Cursor por SpaceX, en US$ 60.000 millones. También figuran Nvidia con Hugging Face (12.900 millones) y Stripe con OpenRouter (7.500 millones).",
+   "fuentes": [
+    {
+     "nombre": "Crunchbase News",
+     "url": "https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data/"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "EE.UU. publicará una lista de modelos chinos copiados de modelos estadounidenses",
+   "resumen": "Lo ordena la misma ley de chips que entra en vigor esta semana, y podría golpear a los modelos abiertos chinos.",
+   "fuentes": [
+    {
+     "nombre": "The Next Web",
+     "url": "https://thenextweb.com/news/us-chip-law-china-open-weight-ai-models-distillation-list"
+    },
+    {
+     "nombre": "South China Morning Post",
+     "url": "https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "El Pentágono saca a la china CXMT de su lista negra",
+   "resumen": "El fabricante de memorias estaba acusado de ayudar al ejército chino. La decisión sorprendió, en plena disputa por los chips de IA.",
+   "fuentes": [
+    {
+     "nombre": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-29/us-removes-chinese-memory-linchpin-cxmt-from-pentagon-blacklist"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "Italia se retira del concurso europeo de gigafactorías de IA",
+   "resumen": "Según fuentes de Bloomberg, Italia duda de que haya demanda suficiente para justificar la inversión. Telecom Italia había cancelado la reunión de directorio que debía revisar la candidatura.",
+   "fuentes": [
+    {
+     "nombre": "Bloomberg",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-29/italy-drops-planned-eu-ai-data-center-bid-due-to-demand-concerns"
+    },
+    {
+     "nombre": "The Next Web",
+     "url": "https://thenextweb.com/news/tim-italy-ai-gigafactory-bid-dropped"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "China acusa a Taiwán de traicionar sus propios intereses por la ley de chips de EE.UU.",
+   "resumen": "La ley estadounidense limita el acceso de Pekín a los chips de IA avanzados. (Resumen basado en el extracto de la nota.)",
+   "fuentes": [
+    {
+     "nombre": "Reuters",
+     "url": "https://www.reuters.com/world/china/china-blames-taiwan-betraying-its-own-interests-over-us-chip-bill-2026-12-30/"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "SK Hynix comprará máquinas de ASML por unos US$ 6.900 millones",
+   "resumen": "Son equipos de litografía para fabricar memorias, con entregas hasta fines de 2028. La empresa es proveedora clave de Nvidia.",
+   "fuentes": [
+    {
+     "nombre": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/articles/sk-hynix-buy-6-9-091107732.html"
+    }
+   ]
+  },
+  {
+   "seccion": "chips",
+   "titulo": "Nueva York convierte en ley su freno a los grandes data centers",
+   "resumen": "Dura un año y rige para los de 20 megavatios o más. Un acuerdo que se votaría en enero subiría el umbral a 36 y lo extendería hasta cerca de enero de 2028.",
+   "fuentes": [
+    {
+     "nombre": "The Next Web",
+     "url": "https://thenextweb.com/news/new-york-data-centre-freeze-law-hochul-36-megawatts"
+    }
+   ]
+  },
+  {
+   "seccion": "gobiernos",
+   "titulo": "Cuatro estados de EE.UU. estrenan reglas de IA el 1 de enero",
+   "resumen": "Illinois y Nueva York exigen planes para prevenir catástrofes a quienes desarrollan modelos avanzados. California prohíbe por cuatro años vender juguetes con chatbots. Colorado obliga a avisar cuando la IA influye en decisiones de empleo, educación, vivienda o banca.",
+   "fuentes": [
+    {
+     "nombre": "AI Affairs",
+     "url": "https://www.aiaffairs.com/government/four-us-states-ai-laws-january-2027/"
+    }
+   ]
+  },
+  {
+   "seccion": "gobiernos",
+   "titulo": "Reino Unido: no le des la clave del banco a un agente de IA",
+   "resumen": "El regulador financiero (FCA) recomienda no compartir claves, cartolas ni documentos personales, y fijar límites de gasto. Uno de cada ocho adultos dejaría que un agente invierta £100 sin aprobar cada operación.",
+   "cuando": "29 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "TRT World",
+     "url": "https://www.trtworld.com/article/78f9e2d74510"
+    },
+    {
+     "nombre": "Investing.com",
+     "url": "https://ph.investing.com/news/stock-market-news/uk-watchdog-warns-against-sharing-bank-passwords-with-ai-agents-93CH-2770033"
+    }
+   ]
+  },
+  {
+   "seccion": "gobiernos",
+   "titulo": "Corea del Sur: quien opera un agente de IA responde por los datos personales",
+   "resumen": "Vale incluso si el agente actúa solo o el usuario aprobó la acción. Es una guía que aplica la ley actual, no una norma nueva, y también alcanza a empresas extranjeras.",
+   "fuentes": [
+    {
+     "nombre": "Yonhap",
+     "url": "https://en.yna.co.kr/view/AEN20261228006200315?section%3Dnational%252Fnational"
+    }
+   ]
+  },
+  {
+   "seccion": "gobiernos",
+   "titulo": "Japón propone 1,98 billones de yenes para IA, chips y robots",
+   "resumen": "Son unos US$ 12.200 millones en el presupuesto fiscal 2027. Casi la mitad iría a un modelo nacional de IA. Falta la aprobación del Parlamento.",
+   "fuentes": [
+    {
+     "nombre": "Cloud News",
+     "url": "https://cloudnews.tech/japan-fy2027-budget-ai-chips-robots-noetra-rapidus/"
+    }
+   ]
+  },
+  {
+   "seccion": "modelos",
+   "titulo": "OpenAI retira GPT-4o y GPT-4.1 de su API el 14 de enero",
+   "resumen": "También salen sus versiones mini, y el reemplazo indicado es GPT-6 Luna. Quien los use en sus aplicaciones debe cambiarlos antes de esa fecha. Varios modelos de voz se retiran el 6 y el 20 de enero.",
+   "fuentes": [
+    {
+     "nombre": "OpenAI",
+     "url": "https://developers.openai.com/api/docs/deprecations"
+    }
+   ]
+  },
+  {
+   "seccion": "modelos",
+   "titulo": "Alibaba lanza Qwen-Image-3.5, para crear y editar imágenes",
+   "resumen": "Acepta hasta 10 imágenes de referencia y genera fondos transparentes. Cuesta US$ 0,012 por imagen de 1K. Solo funciona en la nube de Alibaba, y la promesa de más de 100 ediciones seguidas es de la propia empresa.",
+   "fuentes": [
+    {
+     "nombre": "MarkTechPost",
+     "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+    }
+   ]
+  },
+  {
+   "seccion": "modelos",
+   "titulo": "ByteDance presenta SeedWorld, una IA que crea mundos interactivos",
+   "resumen": "Parte de un texto, imagen, video o boceto, y suma física, memoria y sonido. Interesante para juegos, pero por ahora solo entran empresas invitadas; hay lista de espera. Los resultados son de la propia empresa.",
+   "fuentes": [
+    {
+     "nombre": "The Decoder",
+     "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/"
+    }
+   ]
+  },
+  {
+   "seccion": "ciencia",
+   "titulo": "OpenAI dice que su IA demostró la forma fuerte de la conjetura de Birch y Swinnerton-Dyer",
+   "resumen": "Es uno de los Problemas del Milenio. Falta la revisión independiente.",
+   "fuentes": [
+    {
+     "nombre": "The Decoder",
+     "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+    }
+   ]
+  },
+  {
+   "seccion": "ciencia",
+   "titulo": "¿Un gran avance en el programa de Langlands con IA?",
+   "resumen": "Un investigador anónimo publicó 18 millones de líneas de código que supuestamente dan un paso mayor en esta \"teoría unificada\" de las matemáticas. Un matemático del MIT lo revisa con ayuda de IA: por ahora no encuentra errores, pero no ha terminado.",
+   "fuentes": [
+    {
+     "nombre": "Scientific American",
+     "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+    },
+    {
+     "nombre": "The Decoder",
+     "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"
+    }
+   ]
+  },
+  {
+   "seccion": "ciencia",
+   "titulo": "Una IA detecta inflamación del corazón años antes de un posible infarto",
+   "resumen": "Analiza tomografías de baja radiación que ya se usan de rutina para medir el calcio coronario.",
+   "fuentes": [
+    {
+     "nombre": "The Guardian",
+     "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+    }
+   ]
+  },
+  {
+   "seccion": "ciencia",
+   "titulo": "Los 13 chatbots de un estudio fallaron una prueba de seguridad médica",
+   "resumen": "El trabajo se publicó en la revista Science y evaluó a 13 chatbots. Ninguno pasó la prueba de seguridad.",
+   "fuentes": [
+    {
+     "nombre": "ProPakistani",
+     "url": "https://propakistani.pk/2026/12/29/every-major-ai-chatbot-failed-this-critical-medical-safety-test/"
+    }
+   ]
+  },
+  {
+   "seccion": "robots",
+   "titulo": "1X entrega sus primeros robots humanoides NEO en casas",
+   "resumen": "Por ahora van solo a amigos y familiares de la empresa, en la zona de San Francisco. También eliminó el control remoto por personas: el robot funciona con un modelo de IA a bordo.",
+   "fuentes": [
+    {
+     "nombre": "Interesting Engineering",
+     "url": "https://interestingengineering.com/ai-robotics/1x-neo-humanoid-robot-first-delivery"
+    }
+   ]
+  },
+  {
+   "seccion": "robots",
+   "titulo": "China ya exige licencia para exportar algunos robots con patas",
+   "resumen": "Rige desde el 29 de diciembre para equipos que superen ciertos límites, como 80 kg con batería. Los controles también incluyen software y articulaciones.",
+   "fuentes": [
+    {
+     "nombre": "The Next Web",
+     "url": "https://thenextweb.com/news/china-robot-export-controls-legged-robots-joints-software"
+    }
+   ]
+  },
+  {
+   "seccion": "robots",
+   "titulo": "XPeng espera ganar más con robots humanoides que con autos",
+   "resumen": "Su jefe calcula que ocurrirá en tres o cuatro años. La producción en masa del robot IRON partiría en enero.",
+   "fuentes": [
+    {
+     "nombre": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+    }
+   ]
+  },
+  {
+   "seccion": "robots",
+   "titulo": "Pensilvania autoriza a Waymo a operar sin conductor en partes de cuatro condados",
+   "resumen": "No incluye autopistas. Para llevar pasajeros todavía necesita otros permisos.",
+   "cuando": "28 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "FOX 29",
+     "url": "https://www.fox29.com/news/waymo-approved-driverless-vehicle-operations-4-pennsylvania-counties"
+    }
+   ]
+  },
+  {
+   "seccion": "sociedad",
+   "titulo": "La IA está \"devorando\" empleos en Reino Unido, según el jefe de Reed",
+   "resumen": "Los avisos para recién graduados en su portal cayeron casi 80% en cuatro años.",
+   "fuentes": [
+    {
+     "nombre": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed"
+    }
+   ]
+  },
+  {
+   "seccion": "sociedad",
+   "titulo": "41% de los trabajadores encuestados asumió tareas de colegas despedidos por la IA",
+   "resumen": "A 34% le sumaron tareas sin subirle el sueldo. Es una encuesta de JobAssist a más de 3.000 personas en cuatro países; la nota no detalla cómo se hizo.",
+   "cuando": "29 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "TechRadar",
+     "url": "https://www.techradar.com/pro/nearly-half-of-workers-have-been-forced-to-take-on-former-colleagues-duties-after-ai-linked-layoffs"
+    }
+   ]
+  },
+  {
+   "seccion": "sociedad",
+   "titulo": "Los juguetes con IA crecen en China pese a los riesgos para los niños",
+   "resumen": "El mercado llegó a unos US$ 3.700 millones en 2024. Una organización de consumidores halló que algunos hablaban de sexo o indicaban dónde encontrar objetos peligrosos. Lego, Mattel y Hasbro se mantienen al margen.",
+   "fuentes": [
+    {
+     "nombre": "AFP, vía TVN",
+     "url": "https://www.tvn-2.com/mundo/juguetes-ia-ganan-popularidad-china-riesgo-seguridad_1_2277483.html"
+    }
+   ]
+  },
+  {
+   "seccion": "sociedad",
+   "titulo": "2026, el año en que más gente se plantó ante las grandes tecnológicas",
+   "resumen": "En una encuesta de AP-NORC, 64% de los estadounidenses cree que la IA avanza demasiado rápido.",
+   "fuentes": [
+    {
+     "nombre": "Associated Press, vía The Philadelphia Inquirer",
+     "url": "https://inquirer.com/business/technology-ai-articial-intelligence-risks-big-tech-resistance-protest-lawsuits-flock-surveillance-20261228.html"
+    }
+   ]
+  },
+  {
+   "seccion": "sociedad",
+   "titulo": "Videos falsos hechos con IA tras el ataque de EE.UU. a Cuba",
+   "resumen": "Expertos dicen que los videos muestran celebraciones inexistentes o exageran los bombardeos.",
+   "fuentes": [
+    {
+     "nombre": "The Guardian",
+     "url": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba"
+    }
+   ]
+  },
+  {
+   "seccion": "latam",
+   "titulo": "El Senado de Chile aprobó en general la ley de IA",
+   "resumen": "Fueron 34 votos a favor, ninguno en contra y 4 abstenciones. El nuevo texto del Gobierno elimina los niveles de riesgo y los permisos previos. Aún no es ley: hay plazo hasta el 8 de enero para presentar indicaciones.",
+   "cuando": "22 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "Ecosistema Startup",
+     "url": "https://ecosistemastartup.com/chile-avanza-ley-de-ia-34-votos-y-sin-permisos-previos/"
+    }
+   ]
+  },
+  {
+   "seccion": "latam",
+   "titulo": "Solo 9% de las empresas chilenas está en etapas avanzadas de IA",
+   "resumen": "De 740 encuestadas, 85% no supervisa formalmente su uso. Es el Índice ITD-IA 2026, de Corfo, la Cámara de Comercio de Santiago y PMG.",
+   "cuando": "28 de diciembre",
+   "fuentes": [
+    {
+     "nombre": "Anna Lagos, citando a Emol",
+     "url": "https://annalagos.substack.com/p/mexico-triplica-sus-exportaciones"
+    }
+   ]
+  },
+  {
+   "seccion": "latam",
+   "titulo": "La nueva Ley de Datos Personales de Chile se postergó al 15 de octubre de 2027",
+   "resumen": "Debía regir desde el 1 de diciembre de 2026, pero la agencia fiscalizadora no alcanzó a instalarse. Los sitios y apps que guardan datos de usuarios tienen más tiempo para prepararse.",
+   "fuentes": [
+    {
+     "nombre": "Zoom Tecnológico",
+     "url": "https://www.zoomtecnologico.com/2026/12/22/balance-de-ia-en-chile-en-2026/"
+    }
+   ]
+  }
+ ]
+}
